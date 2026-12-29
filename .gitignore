@@ -1,0 +1,13 @@
+*
+!/.gitignore
+!/.github/
+!/.github/workflows/
+!/.github/workflows/verify.yml
+!/*.mjs
+!/README.md
+!/index.html
+!/preview.png
+!/examples/
+!/examples/mismatch.json
+!/examples/balanced.json
+!/examples/orphan.json

@@ -1,0 +1,106 @@
+{
+  "events": [
+    {
+      "id": "A1",
+      "order": "A",
+      "kind": "paid",
+      "units": 10
+    },
+    {
+      "id": "A1",
+      "order": "A",
+      "kind": "paid",
+      "units": 10
+    },
+    {
+      "id": "A2",
+      "order": "A",
+      "kind": "grant",
+      "units": 10
+    },
+    {
+      "id": "B1",
+      "order": "B",
+      "kind": "paid",
+      "units": 8
+    },
+    {
+      "id": "C1",
+      "order": "C",
+      "kind": "paid",
+      "units": 5
+    },
+    {
+      "id": "C2",
+      "order": "C",
+      "kind": "grant",
+      "units": 5
+    },
+    {
+      "id": "C3",
+      "order": "C",
+      "kind": "grant",
+      "units": 5
+    },
+    {
+      "id": "D1",
+      "order": "D",
+      "kind": "paid",
+      "units": 6
+    },
+    {
+      "id": "D2",
+      "order": "D",
+      "kind": "grant",
+      "units": 6
+    },
+    {
+      "id": "D3",
+      "order": "D",
+      "kind": "refund",
+      "units": 2
+    },
+    {
+      "id": "E1",
+      "order": "E",
+      "kind": "paid",
+      "units": 3
+    },
+    {
+      "id": "E2",
+      "order": "E",
+      "kind": "grant",
+      "units": 3
+    },
+    {
+      "id": "E3",
+      "order": "E",
+      "kind": "refund",
+      "units": 3
+    },
+    {
+      "id": "E4",
+      "order": "E",
+      "kind": "revoke",
+      "units": 3
+    },
+    {
+      "id": "B2",
+      "order": "B",
+      "kind": "grant",
+      "units": 8
+    },
+    {
+      "id": "C4",
+      "order": "C",
+      "kind": "revoke",
+      "units": 5
+    },
+    {
+      "id": "D4",
+      "order": "D",
+      "kind": "revoke",
+      "units": 2
+    }
+  ]
+}

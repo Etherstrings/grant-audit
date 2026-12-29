@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {analyze} from './analyze.mjs';
+import {readFileSync} from 'node:fs';
+const sample=x=>JSON.parse(readFileSync(new URL('./examples/'+x+'.json', import.meta.url)));
+const e=(kind,units=1,id=kind)=>({order:'o1',id,kind,units});
+const audit=(...events)=>analyze({events});
+const issues=(...events)=>audit(...events).orders[0].issues;
+test('3 incorrect orders, re-delivery is not another payment',()=>{
+ const r=analyze(sample('mismatch'));assert.equal(r.flagged,3);assert.equal(r.duplicates,1);
+ assert.deepEqual(r.orders.map(x=>x.delta),[0,-8,5,2,0]);
+});
+test('repaired snapshot',()=>assert.equal(analyze(sample('balanced')).review,false));
+test('missing and double payment signals',()=>assert.equal(analyze(sample('orphan')).flagged,2));
+test('refund still active',()=>assert.deepEqual(issues(e('paid',2),e('grant',2),e('refund')),['excess_after_refund']));
+test('conflicting IDs invalidate the input',()=>assert.throws(()=>audit(e('paid'),e('paid',2))));
+test('reject fractional and negative quantities',()=>{for(const x of [-1,0,1.5,'2']) assert.throws(()=>audit(e('grant',x)));});
+test('over-reversal flags bad data',()=>assert.deepEqual(issues(e('paid'),e('refund',2),e('revoke')),['excess_refund','excess_revoke']));
+test('order of records does not change net units',()=>assert.deepEqual(issues(e('grant'),e('paid')),[]));
+test('exact grant replay is ignored',()=>assert.equal(audit(e('paid'),e('grant'),e('grant')).review,false));

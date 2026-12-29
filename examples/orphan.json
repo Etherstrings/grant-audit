@@ -1,0 +1,28 @@
+{
+  "events": [
+    {
+      "id": "X1",
+      "order": "X",
+      "kind": "grant",
+      "units": 8
+    },
+    {
+      "id": "Y1",
+      "order": "Y",
+      "kind": "paid",
+      "units": 2
+    },
+    {
+      "id": "Y2",
+      "order": "Y",
+      "kind": "paid",
+      "units": 2
+    },
+    {
+      "id": "Y3",
+      "order": "Y",
+      "kind": "grant",
+      "units": 4
+    }
+  ]
+}
